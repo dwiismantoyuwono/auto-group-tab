@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Group Tabs",
+  "version": "1.0",
+  "author": "Dwi",
+  "description": "Automatically organizes open tabs into meaningful groups based on their domain and page title.",
+  "permissions": [
+    "tabs",
+    "tabGroups"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}

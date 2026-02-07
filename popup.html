@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto Group Tabs</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="icon.png" alt="Logo" class="logo">
+      <h1>Confirm Tab Groups</h1>
+    </div>
+
+    <div class="controls">
+      <button id="applyBtn" class="btn primary">Apply Grouping</button>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <div id="groupsArea" style="display: flex; flex-direction: column; gap: 12px;">
+      <!-- Groups will be injected here -->
+      <div class="status">Loading tabs...</div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
