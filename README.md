@@ -12,9 +12,10 @@
 *   **Rename Groups:** Don't like the default name? Click on any group header in the popup (e.g., "Development") and rename it to whatever you want (e.g., "Project X").
 *   **Drag & Drop:** Easily move tabs between groups or reorder them within the popup interface before applying the changes.
 
-### 3. One-Click Organization
-*   **Apply:** Once you are happy with the preview, click "Apply Grouping". The extension will instantly organize your browser tabs into the groups you defined.
-*   **Safe:** It respects your existing groups and pinned tabs, ensuring it doesn't mess up your carefully curated setup unless you want it to.
+### 3. Selective Organization
+*   **Group / Ungroup:** Each category has its own controls. You can "Group" a specific category to organize just those tabs, or "Ungroup" them to release them back.
+*   **Smart Detection:** The extension detects if tabs are already grouped and offers the appropriate action.
+*   **Auto-Scroll:** Dragging tabs to the edge of the popup automatically scrolls the list for easier management.
 
 ### 4. Privacy Focused
 *   **Local Processing:** All heuristic logic happens directly in existing browser, specifically in the popup context.

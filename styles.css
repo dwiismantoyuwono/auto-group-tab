@@ -123,12 +123,54 @@ h1 {
   border-bottom: 1px solid #f1f3f5;
   display: flex;
   align-items: center;
+  gap: 8px;
+  /* Consistent spacing */
+}
+
+.button-group {
+  /* margin-left: auto; removed, rely on input growing */
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  /* Prevent buttons from collapsing */
+}
+
+.group-action-btn {
+  padding: 4px 10px;
+  font-size: 11px;
+  background-color: #e5e7eb;
+  color: #374151;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  white-space: nowrap;
+  /* Prevent text wrap */
+  transition: all 0.2s;
+}
+
+.group-action-btn:hover {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.group-action-btn.ungroup {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.group-action-btn.ungroup:hover {
+  background-color: #ef4444;
+  color: white;
 }
 
 .group-name-input {
   flex-grow: 1;
+  width: 0;
+  /* critical for allowing shrinking inside flex */
+  min-width: 50px;
+  /* safety minimum */
   border: 1px solid transparent;
-  /* Hidden border default */
   background: transparent;
   font-family: inherit;
   font-weight: 600;
@@ -153,8 +195,10 @@ h1 {
 .group-count {
   font-size: 11px;
   color: #9ca3af;
-  margin-left: 8px;
+  margin: 0;
+  /* margin handled by gap */
   font-weight: 500;
+  flex-shrink: 0;
 }
 
 /* Tab List */

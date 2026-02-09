@@ -231,8 +231,37 @@ function renderGroups() {
     countSpan.className = 'group-count';
     countSpan.textContent = `(${tabs.length})`;
 
+    const buttonContainer = document.createElement('div');
+    buttonContainer.className = 'button-group';
+
+    // 1. Group Button (Always show first as per request)
+    const groupBtn = document.createElement('button');
+    groupBtn.className = 'group-action-btn';
+    groupBtn.textContent = 'Group';
+    groupBtn.title = 'Group these tabs';
+    groupBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      applySingleGroup(groupDiv, groupBtn);
+    });
+    buttonContainer.appendChild(groupBtn);
+
+    // 2. Ungroup Button (Show second if applicable)
+    const hasGroupedTabs = tabs.some(t => t.groupId !== chrome.tabGroups.TAB_GROUP_ID_NONE);
+    if (hasGroupedTabs) {
+      const ungroupBtn = document.createElement('button');
+      ungroupBtn.className = 'group-action-btn ungroup';
+      ungroupBtn.textContent = 'Ungroup';
+      ungroupBtn.title = 'Ungroup tabs in this category';
+      ungroupBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        ungroupSingleGroup(groupDiv, ungroupBtn);
+      });
+      buttonContainer.appendChild(ungroupBtn);
+    }
+
     header.appendChild(nameInput);
     header.appendChild(countSpan);
+    header.appendChild(buttonContainer);
 
     const list = document.createElement('div');
     list.className = 'tab-list';
@@ -296,6 +325,17 @@ function createTabElement(tab, groupName) {
 function handleDragOver(e) {
   e.preventDefault();
   e.currentTarget.classList.add('drag-over');
+
+  // Auto-scroll logic
+  const clientY = e.clientY;
+  const viewportHeight = window.innerHeight;
+
+  if (clientY < SCROLL_THRESHOLD) {
+    window.scrollBy(0, -SCROLL_SPEED);
+  } else if (clientY > viewportHeight - SCROLL_THRESHOLD) {
+    window.scrollBy(0, SCROLL_SPEED);
+  }
+
   return false;
 }
 
@@ -331,6 +371,65 @@ function moveTab(tabId, fromGroup, toGroup) {
 
   // Re-render
   renderGroups();
+}
+
+async function ungroupSingleGroup(container, btn) {
+  const tabItems = container.querySelectorAll('.tab-item');
+  const tabIds = Array.from(tabItems).map(item => parseInt(item.dataset.tabId));
+
+  if (tabIds.length === 0) return;
+
+  const originalText = btn.textContent;
+  try {
+    btn.textContent = '...';
+    btn.disabled = true;
+
+    await chrome.tabs.ungroup(tabIds);
+
+    btn.textContent = 'Done';
+
+    // Refresh to show updated state (e.g. Ungroup button might disappear)
+    setTimeout(() => {
+      loadPreview();
+    }, 500);
+
+  } catch (e) {
+    statusEl.textContent = "Error: " + e.message;
+    btn.textContent = originalText;
+    btn.disabled = false;
+  }
+}
+
+async function applySingleGroup(container, btn) {
+  const nameInput = container.querySelector('.group-name-input');
+  const finalGroupName = nameInput.value.trim() || "Uncategorized";
+
+  const tabItems = container.querySelectorAll('.tab-item');
+  const tabIds = Array.from(tabItems).map(item => parseInt(item.dataset.tabId));
+
+  if (tabIds.length === 0) return;
+
+  const payload = { [finalGroupName]: tabIds };
+
+  const originalText = btn.textContent;
+  try {
+    btn.textContent = '...';
+    btn.disabled = true;
+
+    await applyGroupPayload(payload);
+
+    btn.textContent = 'Done';
+
+    // Refresh to show updated state
+    setTimeout(() => {
+      loadPreview();
+    }, 500);
+
+  } catch (e) {
+    statusEl.textContent = "Error: " + e.message;
+    btn.textContent = originalText; // Revert on error
+    btn.disabled = false;
+  }
 }
 
 async function onApplyClick() {
